@@ -1,6 +1,6 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import { Redirect, Slot } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Redirect, Slot, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, gradients } from '@/theme';
@@ -18,6 +18,7 @@ const VERTICALS = [
 /** Split-screen auth shell. The wireframe shows a shopping illustration above the form; here it becomes a brand hero. */
 export default function AuthLayout() {
   const { user } = useAuth();
+  const router = useRouter();
   const { width } = useWindowDimensions();
   const wide = width >= 900;
   if (user) return <Redirect href="/dashboard" />;
@@ -56,6 +57,10 @@ export default function AuthLayout() {
           </View>
         )}
         <Slot />
+        <Pressable onPress={() => router.replace('/' as any)} accessibilityRole="link" style={({ hovered }: any) => [{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 24, opacity: hovered ? 0.7 : 1 }]}>
+          <Ionicons name="arrow-back" size={14} color={colors.brand} />
+          <Text style={{ color: colors.brand, fontWeight: '700', fontSize: 13 }}>Back to AD_UI home</Text>
+        </Pressable>
         <Text style={s.copy}>© {new Date().getFullYear()} AD_UI · Andy Dev Design</Text>
       </ScrollView>
     </View>
@@ -74,5 +79,5 @@ const s = StyleSheet.create({
   tileIcon: { width: 34, height: 34, borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' },
   tileText: { color: '#fff', fontWeight: '700' },
   formSide: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  copy: { color: colors.textSubtle, fontSize: 12, marginTop: 24 },
+  copy: { color: colors.textSubtle, fontSize: 12, marginTop: 12 },
 });

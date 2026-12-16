@@ -35,7 +35,7 @@ Only modules from delivered milestones appear in the app (see `RELEASED` in `src
 
 ```
 src/
-  app/                    routes (Expo Router)
+  app/                    routes (Expo Router); app/index.tsx is the public landing page
     (auth)/               login, forgot-password, verify-otp, set-password
     (panel)/              dashboard, geofence, sub-admins/, sub-admin-logs/, account, cms, customers/, restaurants/,
                           grocery-stores/, pharmacy-stores/, drug-types,
